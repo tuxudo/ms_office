@@ -2,6 +2,7 @@ type: button
 widget_id: ms_how_to_check-widget
 api_url: /module/ms_office/get_how_to_check
 i18n_title: ms_office.how_to_check_widget.title
+i18n_tooltip: "Update check: red auto-download, yellow auto-check, green manual."
 icon: fa-check-circle
 listing_link: /show/listing/ms_office/ms_mau
 i18n_empty_result: ms_office.blank

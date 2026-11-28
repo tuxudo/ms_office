@@ -1,3 +1,4 @@
-
 *.DS_Store
 *._*
+scripts/__pycache__/
+*.pyc

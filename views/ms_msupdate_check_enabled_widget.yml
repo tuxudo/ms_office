@@ -2,6 +2,7 @@ type: button
 widget_id: msupdate_check_enabled-widget
 api_url: /module/ms_office/get_msupdate_check_enabled
 i18n_title: ms_office.msupdate_check_enabled
+i18n_tooltip: "Red: automatic updates on. Green: off."
 icon: fa-bullseye
 listing_link: /show/listing/ms_office/ms_office
 i18n_empty_result: ms_office.blank
@@ -9,6 +10,8 @@ buttons:
   - label: enabled
     i18n_label: enabled
     class: btn-danger 
+    search_component: msupdate_check_enabled_enabled
   - label: disabled
     i18n_label: disabled
     class: btn-success
+    search_component: msupdate_check_enabled_disabled

@@ -2,6 +2,7 @@ type: button
 widget_id: ms_outlook_generation-widget
 api_url: /module/ms_office/get_generation/outlook
 i18n_title: ms_office.outlook_office_generation
+i18n_tooltip: "From app version. 2021 and older are unsupported. 2024 is current."
 icon: fa-envelope
 listing_link: /show/listing/ms_office/ms_office
 i18n_empty_result: ms_office.blank
@@ -22,7 +23,8 @@ buttons:
     search_component: outlook_2019
   - label: v2021
     i18n_label: ms_office.2021
-    class: btn-warning
+    class: btn-danger
+    hide_when_zero: True
     search_component: outlook_2021
   - label: v2024
     i18n_label: ms_office.2024

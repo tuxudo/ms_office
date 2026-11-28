@@ -3,7 +3,7 @@
 <div class="container">
   <div class="row">
       <div class="col-lg-12">
-        <h3><span data-i18n="ms_office.mau_report"></span> <span id="total-count" class='label label-primary'>…</span></h3>
+        <h3><?php if (!empty($icon)): ?><?= module_icon_html($icon, isset($icon_mask) ? $icon_mask : null) ?> <?php endif; ?><span data-i18n="ms_office.ms_mau"></span> <span id="total-count" class='label label-primary'>…</span></h3>
           <table class="table table-striped table-condensed table-bordered">
             <thead>
               <tr>
@@ -89,8 +89,6 @@
                                 d.columns[index].search.value = 'Preview';
                             } else if(d.search.value == 'mau_channel_current' && item.name == 'ms_office.channelname'){
                                 d.columns[index].search.value = 'Current';
-                            } else if(item.name == 'ms_office.howtocheck' && d.search.value){
-                                d.columns[index].search.value = d.search.value;
                             }
                             // Handle other numeric columns
                             else if(item.name == 'ms_office.' + d.search.value){

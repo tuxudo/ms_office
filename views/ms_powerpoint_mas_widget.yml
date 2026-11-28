@@ -2,13 +2,14 @@ type: button
 widget_id: ms_powerpoint_mas-widget
 api_url: /module/ms_office/get_mas/powerpoint
 i18n_title: ms_office.powerpoint_mas
+i18n_tooltip: "Red: PowerPoint MAS build installed. Green: no MAS build."
 icon: fa-file-powerpoint-o
 listing_link: /show/listing/ms_office/ms_office
 i18n_empty_result: ms_office.blank
 buttons:
   - label: yes
     i18n_label: yes
-    class: btn-warning 
+    class: btn-danger 
     search_component: powerpoint_mas_yes
   - label: no
     i18n_label: no
