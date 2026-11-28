@@ -1,4 +1,3 @@
-icon: fa-windows
 client_tabs:
     ms_office:
         view: ms_office_tab

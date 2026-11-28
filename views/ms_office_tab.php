@@ -1,14 +1,4 @@
-<div id="lister" style="font-size: large; float: right;">
-    <a href="/show/listing/ms_office/ms_office" title="List">
-        <i class="btn btn-default tab-btn fa fa-list-alt"></i>
-    </a>
-</div>
-<div id="report_btn" style="font-size: large; float: right;">
-    <a href="/show/report/ms_office/ms_office_report" title="Report">
-        <i class="btn btn-default tab-btn fa fa-bar-chart-o"></i>
-    </a>
-</div>
-<h2><i class="fa fa-windows"></i> <span data-i18n="ms_office.ms_office"></span></h2>
+<h2><span data-i18n="ms_office.ms_office"></span></h2>
 <div id="ms_office-tab"></div>
 
 <script>
