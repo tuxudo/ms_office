@@ -3,7 +3,7 @@
 <div class="container">
   <div class="row">
     <div class="col-lg-12">
-        <h3><span data-i18n="ms_office.report"></span> <span id="total-count" class='label label-primary'>…</span></h3>
+        <h3><?php if (!empty($icon)): ?><?= module_icon_html($icon, isset($icon_mask) ? $icon_mask : null) ?> <?php endif; ?><span data-i18n="ms_office.ms_office"></span> <span id="total-count" class='label label-primary'>…</span></h3>
           <table class="table table-striped table-condensed table-bordered">
             <thead>
               <tr>
@@ -35,15 +35,17 @@
                 <th data-i18n="ms_office.remote_desktop_mas_short" data-colname='ms_office.remote_desktop_mas'></th>
                 <th data-i18n="ms_office.edge_app_version" data-colname='ms_office.edge_app_version'></th>
                 <th data-i18n="ms_office.teams_app_version" data-colname='ms_office.teams_app_version'></th>
+                <th data-i18n="ms_office.teams_mas_short" data-colname='ms_office.teams_mas'></th>
                 <th data-i18n="ms_office.company_portal_app_version" data-colname='ms_office.company_portal_app_version'></th>
                 <th data-i18n="ms_office.atp_defender_app_version" data-colname='ms_office.atp_defender_app_version'></th>
                 <th data-i18n="ms_office.yammer_app_version" data-colname='ms_office.yammer_app_version'></th>
                 <th data-i18n="ms_office.copilot_app_version" data-colname='ms_office.copilot_app_version'></th>
+                <th data-colname='ms_office.msupdate_check_enabled' data-hide='1'></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td data-i18n="listing.loading" colspan="32" class="dataTables_empty"></td>
+                <td data-i18n="listing.loading" colspan="34" class="dataTables_empty"></td>
               </tr>
             </tbody>
           </table>
@@ -52,7 +54,6 @@
 </div>  <!-- /container -->
 
 <script type="text/javascript">
-
     $(document).on('appUpdate', function(e){
         var oTable = $('.table').DataTable();
         oTable.ajax.reload();
@@ -93,6 +94,34 @@
                     
                     // Check for column in search
                     if(d.search.value){
+                        // Mismatch: d.where suite gen >0 AND != year (AND) + VL LIKE
+                        // 'Office YYYY %' (excludes stacked). Matches get_license_mismatch().
+                        if (d.search.value == 'ms_office_license_mismatch_2011') {
+                            d.where = [
+                                {table: 'ms_office', column: 'suite_office_generation', operator: '>', value: '0'},
+                                {table: 'ms_office', column: 'suite_office_generation', operator: '!=', value: '2011'}
+                            ];
+                        } else if (d.search.value == 'ms_office_license_mismatch_2016') {
+                            d.where = [
+                                {table: 'ms_office', column: 'suite_office_generation', operator: '>', value: '0'},
+                                {table: 'ms_office', column: 'suite_office_generation', operator: '!=', value: '2016'}
+                            ];
+                        } else if (d.search.value == 'ms_office_license_mismatch_2019') {
+                            d.where = [
+                                {table: 'ms_office', column: 'suite_office_generation', operator: '>', value: '0'},
+                                {table: 'ms_office', column: 'suite_office_generation', operator: '!=', value: '2019'}
+                            ];
+                        } else if (d.search.value == 'ms_office_license_mismatch_2021') {
+                            d.where = [
+                                {table: 'ms_office', column: 'suite_office_generation', operator: '>', value: '0'},
+                                {table: 'ms_office', column: 'suite_office_generation', operator: '!=', value: '2021'}
+                            ];
+                        } else if (d.search.value == 'ms_office_license_mismatch_2024') {
+                            d.where = [
+                                {table: 'ms_office', column: 'suite_office_generation', operator: '>', value: '0'},
+                                {table: 'ms_office', column: 'suite_office_generation', operator: '!=', value: '2024'}
+                            ];
+                        }
                         $.each(d.columns, function(index, item){
                             // Handle specific search components
                             if(d.search.value == 'excel_mas_yes' && item.name == 'ms_office.excel_mas'){
@@ -119,6 +148,10 @@
                                 d.columns[index].search.value = '= 1';
                             } else if(d.search.value == 'remote_desktop_mas_no' && item.name == 'ms_office.remote_desktop_mas'){
                                 d.columns[index].search.value = '= 0';
+                            } else if(d.search.value == 'teams_mas_yes' && item.name == 'ms_office.teams_mas'){
+                                d.columns[index].search.value = '= 1';
+                            } else if(d.search.value == 'teams_mas_no' && item.name == 'ms_office.teams_mas'){
+                                d.columns[index].search.value = '= 0';
                             } else if(d.search.value == 'powerpoint_mas_yes' && item.name == 'ms_office.powerpoint_mas'){
                                 d.columns[index].search.value = '= 1';
                             } else if(d.search.value == 'powerpoint_mas_no' && item.name == 'ms_office.powerpoint_mas'){
@@ -128,7 +161,22 @@
                             } else if(d.search.value == 'vl_license' && item.name == 'ms_office.vl_license_type'){
                                 d.columns[index].search.value = '%Volume License%';
                             } else if(d.search.value == 'retail_license' && item.name == 'ms_office.vl_license_type'){
-                                d.columns[index].search.value = '%Home and%';
+                                // Current + backfilled labels include Home (legacy "Office 2011 License" migrated)
+                                d.columns[index].search.value = '%Home%';
+                            } else if(d.search.value == 'msupdate_check_enabled_enabled' && item.name == 'ms_office.msupdate_check_enabled'){
+                                d.columns[index].search.value = '= 1';
+                            } else if(d.search.value == 'msupdate_check_enabled_disabled' && item.name == 'ms_office.msupdate_check_enabled'){
+                                d.columns[index].search.value = '= 0';
+                            } else if(d.search.value == 'ms_office_license_mismatch_2011' && item.name == 'ms_office.vl_license_type'){
+                                d.columns[index].search.value = 'Office 2011 %';
+                            } else if(d.search.value == 'ms_office_license_mismatch_2016' && item.name == 'ms_office.vl_license_type'){
+                                d.columns[index].search.value = 'Office 2016 %';
+                            } else if(d.search.value == 'ms_office_license_mismatch_2019' && item.name == 'ms_office.vl_license_type'){
+                                d.columns[index].search.value = 'Office 2019 %';
+                            } else if(d.search.value == 'ms_office_license_mismatch_2021' && item.name == 'ms_office.vl_license_type'){
+                                d.columns[index].search.value = 'Office 2021 %';
+                            } else if(d.search.value == 'ms_office_license_mismatch_2024' && item.name == 'ms_office.vl_license_type'){
+                                d.columns[index].search.value = 'Office 2024 %';
                             } else if(d.search.value == 'word_2011' && item.name == 'ms_office.word_office_generation'){
                                 d.columns[index].search.value = '= 2011';
                             } else if(d.search.value == 'word_2016' && item.name == 'ms_office.word_office_generation'){
@@ -198,10 +246,10 @@
                 var link = mr.getClientDetailLink(name, sn, '#tab_ms_office');
                 $('td:eq(0)', nRow).html(link);
 
-                // Format o365 detected
+                // Format o365 detected (Yes = success — normal subscription)
                 var status=$('td:eq(3)', nRow).html();
-                status = status == 1 ? '<span class="label label-danger">'+i18n.t('yes')+'</span>' :
-                (status == 0 && status != '' ? '<span class="label label-success">'+i18n.t('no')+'</span>' : '')
+                status = status == 1 ? '<span class="label label-success">'+i18n.t('yes')+'</span>' :
+                (status == 0 && status != '' ? '<span class="label label-danger">'+i18n.t('no')+'</span>' : '')
                 $('td:eq(3)', nRow).html(status)
 
                 // Format shared o365
@@ -251,6 +299,12 @@
                 status = status == 1 ? '<span class="label label-danger">'+i18n.t('yes')+'</span>' :
                 (status == 0 && status != '' ? '<span class="label label-success">'+i18n.t('no')+'</span>' : '')
                 $('td:eq(25)', nRow).html(status)
+
+                // Format Teams MAS
+                var status=$('td:eq(28)', nRow).html();
+                status = status == 1 ? '<span class="label label-danger">'+i18n.t('yes')+'</span>' :
+                (status == 0 && status != '' ? '<span class="label label-success">'+i18n.t('no')+'</span>' : '')
+                $('td:eq(28)', nRow).html(status)
             }
         });
 

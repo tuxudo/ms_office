@@ -2,13 +2,14 @@ type: button
 widget_id: ms_outlook_mas-widget
 api_url: /module/ms_office/get_mas/outlook
 i18n_title: ms_office.outlook_mas
+i18n_tooltip: "Red: Outlook MAS build installed. Green: no MAS build."
 icon: fa-envelope
 listing_link: /show/listing/ms_office/ms_office
 i18n_empty_result: ms_office.blank
 buttons:
   - label: yes
     i18n_label: yes
-    class: btn-warning 
+    class: btn-danger 
     search_component: outlook_mas_yes
   - label: no
     i18n_label: no

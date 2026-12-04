@@ -2,6 +2,7 @@ type: button
 widget_id: ms_mau_channel-widget
 api_url: /module/ms_office/get_channel
 i18n_title: ms_office.mau_channel_widget.title
+i18n_tooltip: "Microsoft AutoUpdate channel distribution."
 icon: fa-book
 listing_link: /show/listing/ms_office/ms_mau
 i18n_empty_result: ms_office.blank
